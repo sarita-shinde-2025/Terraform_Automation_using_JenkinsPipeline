@@ -35,11 +35,11 @@ pipeline {
                     switch (params.ACTION) {
                         case 'plan':
                             echo 'Executing Plan...'
-                            sh "terraform plan"
+                            sh "terraform plan -lock=false"
                             break
                         case 'apply':
                             echo 'Executing Apply...'
-                            sh "terraform apply --auto-approve"
+                            sh "terraform apply -lock=false -auto-approve"
                             break
                         default:
                             error 'Unknown action'
